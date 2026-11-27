@@ -3,11 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {% if unlisted %}<meta name="robots" content="noindex" />{% endif %}
     {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}" />{% endif %}
 
     <title>
       {% block title %}
-        {{ site_title }}
+        {% if unlisted %}{{ title }} · {% endif %}{{ site_title }}
       {% endblock %}
     </title>
 

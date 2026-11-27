@@ -47,6 +47,8 @@ class Page:
     url: str
     is_bundle: bool  # True if this is an index.md in a directory
     gridterms: dict | None = None
+    unlisted: bool = False
+    show_date: bool = True
 
 
 def render_markdown(text: str) -> str:
@@ -154,7 +156,9 @@ def load_page(filepath: Path) -> Page:
         content=content,
         url=url,
         is_bundle=is_bundle,
-        gridterms=gridterms
+        gridterms=gridterms,
+        unlisted=post.get('unlisted', False),
+        show_date=post.get('show_date', True)
     )
 
 
@@ -209,7 +213,7 @@ def render_blog_list(jinja_env: Environment, pages: List[Page]) -> List[Page]:
 
     # Get all blog posts, sorted by date (newest first)
     blog_posts = [p for p in pages if 'blog' in str(p.filepath.parent)]
-    blog_posts = [p for p in blog_posts if p.filepath.name != '_index.md']
+    blog_posts = [p for p in blog_posts if p.filepath.name != '_index.md' and not p.unlisted]
     blog_posts.sort(key=lambda p: p.date, reverse=True)
 
     print(f"  Found {len(blog_posts)} blog posts")
@@ -234,7 +238,7 @@ def render_devlog_list(jinja_env: Environment, pages: List[Page]):
 
     # Get all dev-log entries
     devlog_posts = [p for p in pages if 'dev-log' in str(p.filepath.parent)]
-    devlog_posts = [p for p in devlog_posts if p.filepath.name != '_index.md']
+    devlog_posts = [p for p in devlog_posts if p.filepath.name != '_index.md' and not p.unlisted]
 
     # Validate date format and sort by date
     for page in devlog_posts:
@@ -351,7 +355,7 @@ def render_single_pages(jinja_env: Environment, pages: List[Page]):
             continue
 
         # Skip dev-log entries (they're only shown in month pages)
-        if 'dev-log' in str(page.filepath.parent):
+        if 'dev-log' in str(page.filepath.parent) and not page.unlisted:
             continue
 
         html = template.render(
@@ -362,7 +366,9 @@ def render_single_pages(jinja_env: Environment, pages: List[Page]):
             has_math='class="katex"' in page.content,
             date=page.date,
             canonical_url=f"{BASE_URL}{page.url}",
-            gridterms=page.gridterms
+            gridterms=page.gridterms,
+            unlisted=page.unlisted,
+            show_date=page.show_date
         )
 
         output_file = get_output_path(page.url)
@@ -474,7 +480,7 @@ def build():
 
     # Generate RSS feeds
     all_posts = sorted(
-        [p for p in pages if p.filepath.name != '_index.md'],
+        [p for p in pages if p.filepath.name != '_index.md' and not p.unlisted],
         key=lambda p: p.date,
         reverse=True
     )

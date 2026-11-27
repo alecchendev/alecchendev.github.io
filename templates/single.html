@@ -2,7 +2,9 @@
 
 {% block main %}
   <h1 class="post-title">{{ title }}</h1>
-  <p class="post-date-page">{{ date.strftime('%Y-%m-%d') }}</p>
+  {% if show_date %}
+    <p class="post-date-page">{{ date.strftime('%Y-%m-%d') }}</p>
+  {% endif %}
   {% if subtitle %}
     <p><em>{{ subtitle }}</em></p>
   {% endif %}
