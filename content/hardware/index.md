@@ -76,7 +76,6 @@ See my notes in my dev logs. Examples: [June](/dev-log/2026-06/), [July](/dev-lo
   </div>
 </div>
 <script type="module" src="aircraft-videos.js"></script>
-<script type="module" src="video-playback.js"></script>
 
 <div class="hardware-grid">
   <figure>
@@ -124,7 +123,7 @@ A magnetic phone stand I designed with a hinge to adjust the viewing angle.
 
 ### Tin–bismuth flower
 
-A tin-bismuth flower I smelted in my apartment.
+A tin-bismuth flower I smelted in my apartment, as a gift for my girlfriend.
 
 </div>
 
